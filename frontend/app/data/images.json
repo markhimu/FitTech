@@ -1,0 +1,146 @@
+{
+  "floor-line": {
+    "w": 1800,
+    "h": 2697
+  },
+  "floor-sewing": {
+    "w": 1800,
+    "h": 1200
+  },
+  "floor-machine": {
+    "w": 1800,
+    "h": 1195
+  },
+  "floor-embroidery": {
+    "w": 1800,
+    "h": 2700
+  },
+  "mill-looms": {
+    "w": 1800,
+    "h": 1013
+  },
+  "mill-loom-threads": {
+    "w": 1800,
+    "h": 1193
+  },
+  "mill-machinery": {
+    "w": 1800,
+    "h": 850
+  },
+  "mill-spinning": {
+    "w": 1800,
+    "h": 1201
+  },
+  "fabric-shelves": {
+    "w": 1800,
+    "h": 1383
+  },
+  "fabric-rolls": {
+    "w": 1800,
+    "h": 2249
+  },
+  "fabric-swatches": {
+    "w": 1800,
+    "h": 2699
+  },
+  "fabric-studio": {
+    "w": 1800,
+    "h": 1800
+  },
+  "yarn-cones": {
+    "w": 1800,
+    "h": 3019
+  },
+  "yarn-spools": {
+    "w": 1800,
+    "h": 1200
+  },
+  "thread-wall": {
+    "w": 1800,
+    "h": 2700
+  },
+  "cat-knit": {
+    "w": 1800,
+    "h": 3200
+  },
+  "cat-knit-alt": {
+    "w": 1800,
+    "h": 3200
+  },
+  "cat-woven": {
+    "w": 1800,
+    "h": 1200
+  },
+  "cat-woven-alt": {
+    "w": 1800,
+    "h": 1200
+  },
+  "cat-denim": {
+    "w": 1800,
+    "h": 2700
+  },
+  "cat-sweater": {
+    "w": 1800,
+    "h": 1200
+  },
+  "cat-sweater-alt": {
+    "w": 1800,
+    "h": 2700
+  },
+  "cat-active": {
+    "w": 1800,
+    "h": 2250
+  },
+  "cat-kids": {
+    "w": 1800,
+    "h": 1200
+  },
+  "cat-kids-alt": {
+    "w": 1800,
+    "h": 2700
+  },
+  "dev-team": {
+    "w": 1800,
+    "h": 1013
+  },
+  "dev-sketches": {
+    "w": 1800,
+    "h": 1013
+  },
+  "rack": {
+    "w": 1800,
+    "h": 1350
+  },
+  "port-ship": {
+    "w": 1800,
+    "h": 1200
+  },
+  "port-containers": {
+    "w": 1800,
+    "h": 1199
+  },
+  "port-crane": {
+    "w": 1800,
+    "h": 2700
+  },
+  "cotton-field": {
+    "w": 1800,
+    "h": 1088
+  },
+  "cotton-close": {
+    "w": 1800,
+    "h": 2700
+  },
+  "cotton-boll": {
+    "w": 1800,
+    "h": 2400
+  },
+  "solar-roofs": {
+    "w": 1800,
+    "h": 4376
+  },
+  "factory-roof": {
+    "w": 1800,
+    "h": 1201
+  }
+}

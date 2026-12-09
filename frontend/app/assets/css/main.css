@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-head: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Taken from the FitTech logo: navy wordmark, two blues, the green blade. */
+  --color-ink: #071b3d;
+  --color-navy: #0b2a5c;
+  --color-navy-2: #10376f;
+  --color-brand: #0a6cc0;
+  --color-sky: #27aee6;
+  --color-leaf: #5cb233;
+  --color-lime: #9ad03c;
+  --color-mist: #f2f6fa;
+  --color-line: #dfe6ee;
+  --color-body: #4b5768;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-site: 1280px;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-padding-top: 110px;
+  }
+  body {
+    @apply bg-white font-sans text-[16px] leading-[1.7] text-body;
+  }
+  h1, h2, h3, h4 {
+    @apply font-head font-bold text-ink;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  ::selection {
+    background: var(--color-brand);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-sky);
+    outline-offset: 3px;
+  }
+}
+
+/* base button, a utility so the variants below can @apply it */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3.5 font-head text-[16px] font-semibold tracking-wide transition duration-300;
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-(--container-site) px-5 sm:px-8;
+  }
+  .h-section {
+    @apply text-[32px] sm:text-[40px] lg:text-[46px];
+  }
+  .btn-green {
+    @apply btn relative overflow-hidden bg-leaf text-white shadow-[0_8px_20px_-8px_rgba(92,178,51,.7)] hover:bg-[#4e9d29] hover:-translate-y-0.5;
+  }
+  .btn-blue {
+    @apply btn bg-brand text-white hover:bg-navy hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-navy;
+  }
+  .btn-ghost {
+    @apply btn border-2 border-brand text-brand hover:bg-brand hover:text-white;
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-1.5 font-head font-semibold text-brand transition hover:gap-3 hover:text-navy;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white;
+  }
+  .tag {
+    @apply inline-block rounded-full border border-line bg-white px-3 py-1 text-[13px] text-ink;
+  }
+  .field {
+    @apply w-full rounded-md border border-line bg-white px-4 py-3 text-[15px] text-ink outline-none transition placeholder:text-[#8b97a8] focus:border-brand focus:ring-4 focus:ring-brand/10;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-ink;
+  }
+  /* subtle diagonal blades from the logo, used as section decoration */
+  .blades {
+    background-image:
+      linear-gradient(118deg, transparent 0 62%, rgba(39,174,230,.09) 62% 70%, transparent 70%),
+      linear-gradient(118deg, transparent 0 74%, rgba(92,178,51,.10) 74% 79%, transparent 79%);
+  }
+}
+
+/* reveal: hidden only when JS is running */
+.js [data-reveal=""] { opacity: 0; transform: translateY(28px); }
+.js [data-reveal="clip"] { clip-path: inset(100% 0 0 0); }
+.js [data-split] { visibility: hidden; }
+.split-line { padding-bottom: 0.06em; }
+
+.page-enter-active, .page-leave-active { transition: opacity .35s ease; }
+.page-enter-from, .page-leave-to { opacity: 0; }
+
+/* light sweep across green buttons on hover */
+.btn-green::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent);
+  transform: skewX(-20deg);
+  transition: left .7s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.btn-green:hover::after { left: 120%; }
+
+/* soft pulse behind the WhatsApp button */
+@keyframes pulse-ring { 0% { transform: scale(.9); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
+.pulse-ring::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 9999px;
+  background: #25d366;
+  animation: pulse-ring 2.2s cubic-bezier(.22,1,.36,1) infinite;
+  z-index: -1;
+}
+
+/* slow sheen across the CTA band */
+@keyframes sheen { from { transform: translateX(-100%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+.sheen::after {
+  content: "";
+  position: absolute; top: 0; bottom: 0; left: 0; width: 30%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.08), transparent);
+  animation: sheen 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* logo blades that slide in and drift (page banners) */
+@keyframes blade-in { from { opacity: 0; transform: translate(90px, 40px); } to { opacity: 1; transform: none; } }
+@keyframes drift { from { transform: translate(0, 0); } to { transform: translate(-14px, -10px); } }
+.blade-float { animation: blade-in 1.6s cubic-bezier(.22,1,.36,1) .2s both, drift 9s ease-in-out 2s infinite alternate; }
+.blade-float-2 { animation-delay: .4s, 2.4s; animation-duration: 1.6s, 11s; }
+
+/* photo ribbon */
+@keyframes ribbon { to { transform: translateX(-50%); } }
+.ribbon { animation: ribbon 60s linear infinite; }
+.ribbon:hover { animation-play-state: paused; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee { animation: marquee 40s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .blade-float, .marquee, .ribbon, .sheen::after, .pulse-ring::before { animation: none; }
+}
