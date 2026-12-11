@@ -3,7 +3,7 @@ import { company, categories, hubs } from '~/data/site'
 const year = new Date().getFullYear()
 const links = [
   { label: 'About Us', to: '/about' },
-  { label: 'Product Development', to: '/product-development' },
+  { label: 'Design & Development', to: '/product-development' },
   { label: 'Sourcing & Supply Chain', to: '/sourcing' },
   { label: 'Sustainability & Compliance', to: '/sustainability' },
   { label: 'Contact Us', to: '/contact' },
@@ -20,7 +20,7 @@ const links = [
       <div>
         <BrandLogo light />
         <p class="mt-6 max-w-sm leading-relaxed">
-          A Dhaka-based apparel sourcing and buying house — your on-the-ground merchandising, technical and quality assurance office in Bangladesh.
+          A Bangladesh-based knitwear partner: sourcing, design and manufacturing for global buyers, from concept to market-ready product.
         </p>
         <div class="mt-6 flex flex-wrap gap-2">
           <span v-for="h in hubs" :key="h" class="rounded-full border border-white/15 px-3 py-1 text-[12.5px]">{{ h }}</span>
@@ -41,6 +41,7 @@ const links = [
       <div>
         <h3 class="mb-5 text-[19px] text-white">Get in touch</h3>
         <ul class="space-y-4">
+          <li class="flex gap-3"><AppIcon name="users" class="mt-0.5 shrink-0 text-lime" /><span><span class="block text-white">{{ company.contactPerson }}</span><span class="text-[13.5px]">Contact person</span></span></li>
           <li class="flex gap-3"><AppIcon name="pin" class="mt-0.5 shrink-0 text-lime" /><span><span v-for="l in company.address" :key="l" class="block">{{ l }}</span></span></li>
           <li class="flex gap-3"><AppIcon name="mail" class="mt-0.5 shrink-0 text-lime" /><a :href="`mailto:${company.email}`" class="hover:text-white">{{ company.email }}</a></li>
           <li class="flex gap-3"><AppIcon name="phone" class="mt-0.5 shrink-0 text-lime" /><a :href="company.phoneHref" class="hover:text-white">{{ company.phone }}</a></li>
@@ -51,7 +52,7 @@ const links = [
     <div class="border-t border-white/10">
       <div class="wrap flex flex-col gap-2 py-6 text-[13.5px] sm:flex-row sm:items-center sm:justify-between">
         <p>© {{ year }} {{ company.name }}. All rights reserved.</p>
-        <p>Apparel sourcing &amp; buying house · Dhaka, Bangladesh</p>
+        <p>Made with <span class="text-[#e25555]" aria-label="love">❤</span> by <a href="https://creativetechpark.com" target="_blank" rel="noopener" class="font-medium text-white transition hover:text-lime">Creative Tech Park</a></p>
       </div>
     </div>
   </footer>

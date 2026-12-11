@@ -24,9 +24,9 @@ onMounted(restart)
 onBeforeUnmount(() => clearInterval(timer))
 
 const facts = [
-  { icon: 'shield', text: 'Accord / RSC-covered factories' },
-  { icon: 'pin', text: '5 production hubs' },
-  { icon: 'eye', text: 'Daily floor-level QC' },
+  { icon: 'layers', text: 'Knit specialists' },
+  { icon: 'shield', text: 'Compliant factories' },
+  { icon: 'eye', text: 'QC before every shipment' },
 ]
 </script>
 
@@ -42,7 +42,7 @@ const facts = [
           i === active && prev !== -1 && 'hero-wipe',
         ]"
       >
-        <Pic :name="i === 0 ? 'floor-line' : p.image" :alt="p.headline" :eager="i === 0" :class="i === active && 'animate-[kenburns_8s_ease-out_both]'" />
+        <Pic :name="p.image" :alt="p.headline" :eager="i === 0" :class="i === active && 'animate-[kenburns_8s_ease-out_both]'" />
       </div>
       <span v-if="prev !== -1" :key="`line-${active}`" class="hero-wipe-line absolute inset-0 z-[3] bg-lime" />
       <div class="absolute inset-0 z-[4] bg-gradient-to-r from-ink/95 via-ink/70 to-ink/10" />
@@ -68,7 +68,7 @@ const facts = [
         </span>
       </h1>
       <p class="hero-rise mt-7 max-w-[620px] text-[17px] leading-relaxed text-white/85 sm:text-[19px]" style="animation-delay: .55s">
-        Your dedicated apparel sourcing partner in Bangladesh—connecting global fashion brands with vetted manufacturing units, rigorous technical quality assurance, and on-time FOB delivery.
+        A Dhaka-based knitwear partner for global buyers. Yarn, fabric, design and production brought together under one accountable team, from concept to market-ready product.
       </p>
       <div class="hero-rise mt-9 flex flex-wrap gap-3" style="animation-delay: .7s">
         <NuxtLink to="/contact#quote" class="btn-green !px-7 !py-4">Request a Quote <AppIcon name="arrow" :size="18" /></NuxtLink>

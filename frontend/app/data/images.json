@@ -11,21 +11,9 @@
     "w": 1800,
     "h": 1195
   },
-  "floor-embroidery": {
-    "w": 1800,
-    "h": 2700
-  },
   "mill-looms": {
     "w": 1800,
     "h": 1013
-  },
-  "mill-loom-threads": {
-    "w": 1800,
-    "h": 1193
-  },
-  "mill-machinery": {
-    "w": 1800,
-    "h": 850
   },
   "mill-spinning": {
     "w": 1800,
@@ -38,10 +26,6 @@
   "fabric-rolls": {
     "w": 1800,
     "h": 2249
-  },
-  "fabric-swatches": {
-    "w": 1800,
-    "h": 2699
   },
   "fabric-studio": {
     "w": 1800,
@@ -59,57 +43,9 @@
     "w": 1800,
     "h": 2700
   },
-  "cat-knit": {
-    "w": 1800,
-    "h": 3200
-  },
-  "cat-knit-alt": {
-    "w": 1800,
-    "h": 3200
-  },
-  "cat-woven": {
-    "w": 1800,
-    "h": 1200
-  },
-  "cat-woven-alt": {
-    "w": 1800,
-    "h": 1200
-  },
-  "cat-denim": {
-    "w": 1800,
-    "h": 2700
-  },
-  "cat-sweater": {
-    "w": 1800,
-    "h": 1200
-  },
-  "cat-sweater-alt": {
-    "w": 1800,
-    "h": 2700
-  },
-  "cat-active": {
-    "w": 1800,
-    "h": 2250
-  },
-  "cat-kids": {
-    "w": 1800,
-    "h": 1200
-  },
-  "cat-kids-alt": {
-    "w": 1800,
-    "h": 2700
-  },
   "dev-team": {
     "w": 1800,
     "h": 1013
-  },
-  "dev-sketches": {
-    "w": 1800,
-    "h": 1013
-  },
-  "rack": {
-    "w": 1800,
-    "h": 1350
   },
   "port-ship": {
     "w": 1800,
@@ -139,8 +75,192 @@
     "w": 1800,
     "h": 4376
   },
-  "factory-roof": {
+  "cat-bottoms-alt": {
+    "w": 1419,
+    "h": 1135
+  },
+  "cat-bottoms": {
     "w": 1800,
-    "h": 1201
+    "h": 1440
+  },
+  "cat-kids-alt": {
+    "w": 985,
+    "h": 788
+  },
+  "cat-kids": {
+    "w": 1001,
+    "h": 801
+  },
+  "cat-sweaters-alt": {
+    "w": 1204,
+    "h": 1600
+  },
+  "cat-sweaters": {
+    "w": 1204,
+    "h": 1600
+  },
+  "cat-sweats-alt": {
+    "w": 1658,
+    "h": 1326
+  },
+  "cat-sweats": {
+    "w": 1280,
+    "h": 1024
+  },
+  "cat-tops-alt": {
+    "w": 1673,
+    "h": 1338
+  },
+  "cat-tops": {
+    "w": 1024,
+    "h": 1536
+  },
+  "cat-women-alt": {
+    "w": 676,
+    "h": 843
+  },
+  "cat-women": {
+    "w": 864,
+    "h": 1101
+  },
+  "col-denim": {
+    "w": 658,
+    "h": 1177
+  },
+  "col-newborn": {
+    "w": 1083,
+    "h": 866
+  },
+  "col-palm": {
+    "w": 1800,
+    "h": 1440
+  },
+  "col-shores": {
+    "w": 1275,
+    "h": 1020
+  },
+  "col-shorts": {
+    "w": 1210,
+    "h": 968
+  },
+  "col-sweaters": {
+    "w": 1204,
+    "h": 1600
+  },
+  "g-baby-romper": {
+    "w": 240,
+    "h": 336
+  },
+  "g-bodysuits": {
+    "w": 199,
+    "h": 199
+  },
+  "g-bow-tee": {
+    "w": 240,
+    "h": 336
+  },
+  "g-cable-cardigan": {
+    "w": 188,
+    "h": 250
+  },
+  "g-camo-trouser": {
+    "w": 256,
+    "h": 384
+  },
+  "g-crop-sweater": {
+    "w": 300,
+    "h": 300
+  },
+  "g-dryfit-top": {
+    "w": 287,
+    "h": 287
+  },
+  "g-fair-isle": {
+    "w": 188,
+    "h": 250
+  },
+  "g-fleece-hoodie": {
+    "w": 250,
+    "h": 250
+  },
+  "g-fleece-wide-leg": {
+    "w": 232,
+    "h": 260
+  },
+  "g-floral-leggings": {
+    "w": 209,
+    "h": 299
+  },
+  "g-floral-top": {
+    "w": 263,
+    "h": 237
+  },
+  "g-interlock-bermuda": {
+    "w": 256,
+    "h": 384
+  },
+  "g-interlock-tee": {
+    "w": 256,
+    "h": 384
+  },
+  "g-jersey-romper": {
+    "w": 256,
+    "h": 308
+  },
+  "g-knot-tee": {
+    "w": 256,
+    "h": 384
+  },
+  "g-oversize-tee": {
+    "w": 320,
+    "h": 480
+  },
+  "g-pull-on-jogger": {
+    "w": 320,
+    "h": 480
+  },
+  "g-romper-set": {
+    "w": 240,
+    "h": 336
+  },
+  "g-ruffle-tee": {
+    "w": 300,
+    "h": 264
+  },
+  "g-stripe-tee": {
+    "w": 320,
+    "h": 480
+  },
+  "g-tee": {
+    "w": 240,
+    "h": 336
+  },
+  "g-topstitch-tee": {
+    "w": 320,
+    "h": 480
+  },
+  "g-zip-bomber": {
+    "w": 250,
+    "h": 250
+  },
+  "hero-knit": {
+    "w": 1660,
+    "h": 1440
+  },
+  "hero-sweaters": {
+    "w": 1204,
+    "h": 1600
+  },
+  "office": {
+    "w": 1131,
+    "h": 1290
+  },
+  "studio-wall": {
+    "w": 607,
+    "h": 807
+  },
+  "studio": {
+    "w": 1112,
+    "h": 1440
   }
 }

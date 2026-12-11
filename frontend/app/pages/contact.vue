@@ -3,12 +3,12 @@ import { company, hubs } from '~/data/site'
 
 useHead({
   title: 'Contact Us & Request a Quote',
-  meta: [{ name: 'description', content: 'Send your tech pack and target FOB to Fit Tech Holdings Ltd., apparel sourcing and buying house in Dhaka, Bangladesh.' }],
+  meta: [{ name: 'description', content: 'Contact Fit Tech Holdings Ltd., knitwear sourcing, design and manufacturing in Uttara, Dhaka. Email salekin@fittechholdings.com or call +880 1323-001133.' }],
 })
 
 const cards = [
   { icon: 'mail', title: 'Email', lines: [company.email], href: `mailto:${company.email}` },
-  { icon: 'phone', title: 'Phone', lines: [company.phone], href: company.phoneHref },
+  { icon: 'phone', title: 'Phone', lines: [company.phone, company.contactPerson], href: company.phoneHref },
   { icon: 'pin', title: 'Head office', lines: company.address },
 ]
 </script>
@@ -16,7 +16,7 @@ const cards = [
 <template>
   <div>
     <PageHero
-      title="Let’s talk about your next program"
+      title="Let’s knit your next season together"
       text="Tech pack, reference sample or just a target price — send what you have and our merchandising team will take it from there."
       image="fabric-studio" crumb="Contact"
     />
@@ -47,7 +47,7 @@ const cards = [
             <div class="relative">
               <h3 class="text-[24px] text-white">What happens next</h3>
               <ol class="mt-6 space-y-5">
-                <li v-for="(s, i) in ['A merchandiser reviews your tech pack and target price.', 'We shortlist audited factories that fit the product and MOQ.', 'You receive costing and a sampling plan for approval.']" :key="s" class="flex gap-4">
+                <li v-for="(s, i) in ['A merchandiser reviews your tech pack and target price.', 'We propose fabrics and factories that fit the product and MOQ.', 'You receive costing and a sampling plan for approval.']" :key="s" class="flex gap-4">
                   <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-lime font-head font-bold text-navy">{{ i + 1 }}</span>
                   <span class="text-white/85">{{ s }}</span>
                 </li>

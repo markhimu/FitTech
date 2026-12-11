@@ -3,7 +3,7 @@ import { sustainability } from '~/data/site'
 
 useHead({
   title: 'Sustainability & Compliance',
-  meta: [{ name: 'description', content: 'Orders placed only with audited, Accord/RSC-covered Bangladeshi factories. Environmental criteria, worker safety and the certifications our partner mills support.' }],
+  meta: [{ name: 'description', content: 'Sustainability as a sourcing discipline: responsible materials, GOTS-aligned organic cotton, cleaner processing and compliant Bangladeshi factories.' }],
 })
 </script>
 
@@ -11,14 +11,14 @@ useHead({
   <div>
     <PageHero
       title="Sustainability & compliance"
-      text="We do not own factories. We use our sourcing leverage and floor-level oversight to place orders only with responsible manufacturers."
+      text="Planned into materials and processes from the first brief, and a condition of every factory we place an order with."
       image="cotton-field" crumb="Sustainability"
     />
 
     <section class="py-20 lg:py-24">
       <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div>
-          <h2 v-split class="h-section">FitTech commitment: People &amp; Planet</h2>
+          <h2 v-split class="h-section">Sustainability as a sourcing discipline</h2>
           <p v-reveal class="mt-6 text-[17px]">{{ sustainability.intro }}</p>
         </div>
         <div v-reveal class="space-y-4">

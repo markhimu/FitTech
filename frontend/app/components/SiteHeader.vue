@@ -81,10 +81,10 @@ const isActive = (to: string, children?: { to: string }[]) =>
                     </NuxtLink>
                   </div>
                   <div class="relative flex flex-col justify-end overflow-hidden p-6 text-white">
-                    <Pic name="rack" alt="" sizes="280px" class="absolute inset-0" />
+                    <Pic name="studio-wall" alt="" sizes="280px" class="absolute inset-0" />
                     <div class="absolute inset-0 bg-gradient-to-t from-navy via-navy/70 to-navy/10" />
                     <div class="relative">
-                      <p class="font-head text-[22px] font-bold leading-tight">Six apparel divisions, one sourcing office</p>
+                      <p class="font-head text-[22px] font-bold leading-tight">Knitwear for men, women and kids</p>
                       <NuxtLink to="/products" class="mt-3 inline-flex items-center gap-2 font-head font-semibold text-lime">All products <AppIcon name="arrow" :size="16" /></NuxtLink>
                     </div>
                   </div>
@@ -108,7 +108,7 @@ const isActive = (to: string, children?: { to: string }[]) =>
       <div v-if="open" class="fixed inset-0 z-50 bg-ink/50 lg:hidden" @click.self="open = false">
         <div class="ml-auto flex h-full w-[86%] max-w-sm flex-col bg-white shadow-2xl">
           <div class="flex items-center justify-between border-b border-line px-5 py-4">
-            <img src="/images/logo-mark.png" alt="FitTech Holdings" class="h-9 w-auto">
+            <img src="/images/logo-mark.png" alt="Fit Tech Holdings Ltd." class="h-9 w-auto">
             <button class="grid h-10 w-10 place-items-center rounded-md bg-mist" aria-label="Close menu" @click="open = false"><AppIcon name="close" /></button>
           </div>
           <nav class="flex-1 overflow-y-auto px-5 py-3" aria-label="Mobile">

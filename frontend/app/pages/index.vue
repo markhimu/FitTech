@@ -1,21 +1,25 @@
 <script setup lang="ts">
-import { company, categories, edge, process, sourcing, about, hubs } from '~/data/site'
+import { company, categories, edge, process, sourcing, about, hubs, servicePillars } from '~/data/site'
 
-useHead({ title: 'Apparel Sourcing & Buying House in Bangladesh', titleTemplate: '%s | Fit Tech Holdings Ltd.' })
+useHead({
+  title: 'Knitwear Sourcing, Design & Manufacturing in Bangladesh',
+  titleTemplate: '%s | Fit Tech Holdings Ltd.',
+  meta: [{ name: 'description', content: 'Fit Tech Holdings Ltd. is a Dhaka-based knitwear partner: T-shirts, polos, sweatshirts, hoodies, sweaters, bottoms, womenswear and kidswear from concept to market-ready product.' }],
+})
 
 const stats = [
-  { value: '5', label: 'Production hubs', sub: 'Dhaka · Gazipur · Narayanganj · Savar · Chattogram' },
-  { value: '6', label: 'Apparel divisions', sub: 'Knit, woven, denim, sweater, active, kids' },
-  { value: '3–16GG', label: 'Sweater gauges', sub: 'Cotton, acrylic, viscose and blends', static: true },
-  { value: '100%', label: 'Accord / RSC-covered', sub: 'Zero unauthorized subcontracting' },
+  { value: '7', label: 'Core knit fabrics', sub: 'Jersey, rib, interlock, piqué, terry, fleece, waffle' },
+  { value: '120–400', label: 'GSM range', sub: 'From fine single jersey to brushed fleece', static: true },
+  { value: '4', label: 'Product ranges', sub: 'Men, women, kids & baby, specialist' },
+  { value: '100%', label: 'Compliant factories', sub: 'Buyer social, environmental & safety standards' },
 ]
 
 const ribbon = [
   { image: 'cotton-field', title: 'Cotton & fibre' },
   { image: 'yarn-cones', title: 'Yarn' },
-  { image: 'mill-looms', title: 'Knitting & weaving' },
+  { image: 'mill-looms', title: 'Knitting & dyeing' },
   { image: 'fabric-shelves', title: 'Fabric & trims' },
-  { image: 'dev-sketches', title: 'Pattern & fit' },
+  { image: 'studio', title: 'Design & sampling' },
   { image: 'floor-line', title: 'Cut & sew' },
   { image: 'floor-sewing', title: 'Inline QC' },
   { image: 'port-ship', title: 'Shipment' },
@@ -34,10 +38,10 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
       <div class="wrap grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
         <div class="relative pb-10 pr-6 sm:pr-16">
           <div v-reveal="'clip'" data-reveal="clip" class="aspect-[4/3.6] overflow-hidden rounded-xl">
-            <Pic v-parallax="10" name="floor-line" alt="Garment workers on a sewing line in a partner factory" sizes="(min-width:1024px) 560px, 100vw" />
+            <Pic v-parallax="10" name="office" alt="Fit Tech Holdings office reception in Uttara, Dhaka" sizes="(min-width:1024px) 560px, 100vw" />
           </div>
           <div v-reveal="{ delay: 0.3 }" class="absolute bottom-0 right-0 w-[46%] overflow-hidden rounded-xl border-[6px] border-white shadow-xl">
-            <div class="aspect-square"><Pic name="fabric-swatches" alt="Choosing fabric swatches" sizes="260px" /></div>
+            <div class="aspect-square"><Pic name="studio-wall" alt="Knit samples on a display wall" sizes="260px" /></div>
           </div>
           <div v-reveal="{ delay: 0.45 }" class="absolute -left-3 top-8 rounded-xl bg-navy px-5 py-4 text-white shadow-xl sm:-left-6">
             <div class="flex items-center gap-3">
@@ -51,10 +55,10 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
         </div>
 
         <div>
-          <h2 v-split class="h-section">Your own sourcing office in Bangladesh, without the cost of a branch</h2>
+          <h2 v-split class="h-section">One accountable knitwear partner, from concept to market-ready product</h2>
           <p v-reveal class="mt-6 text-[17px]">{{ about.overview[0] }}</p>
           <ul v-reveal class="mt-7 grid gap-x-6 gap-y-3 sm:grid-cols-2">
-            <li v-for="t in ['Tech pack review & costing', 'Lab-dip & sample approvals', 'Inline sewing checks', 'Final AQL & shipment release']" :key="t" data-stagger class="flex items-center gap-3 font-medium text-ink">
+            <li v-for="t in ['Trend insight & design', 'Fabric development', 'Sampling ahead of season', 'QC before shipment']" :key="t" data-stagger class="flex items-center gap-3 font-medium text-ink">
               <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-leaf/15 text-leaf"><AppIcon name="check" :size="15" /></span>{{ t }}
             </li>
           </ul>
@@ -92,9 +96,9 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
       <div class="wrap">
         <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div class="max-w-2xl">
-            <h2 v-split class="h-section">Six core apparel divisions, from basics to performance</h2>
+            <h2 v-split class="h-section">Knit product ranges for men, women and kids</h2>
           </div>
-          <p v-reveal class="max-w-md lg:text-right">We manage end-to-end development and bulk production for every division, in factories matched to the product.</p>
+          <p v-reveal class="max-w-md lg:text-right">From single jersey tees to brushed fleece sets and 7-gauge sweaters, developed and produced in factories matched to the product.</p>
         </div>
 
         <div v-reveal class="grid gap-4 sm:grid-cols-2 lg:grid-cols-12">
@@ -126,7 +130,7 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
     <section class="overflow-hidden py-20 lg:py-24">
       <div class="wrap mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
         <h2 v-split class="h-section max-w-2xl">From fibre to shipment, managed in Bangladesh</h2>
-        <p v-reveal class="max-w-md lg:text-right">Every step between the cotton field and Chattogram Port has one of our people watching it.</p>
+        <p v-reveal class="max-w-md lg:text-right">Yarn, fabric, design and production brought together, so you deal with one partner from fibre to Chattogram Port.</p>
       </div>
       <div v-reveal class="relative [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
         <ul class="ribbon flex w-max gap-5">
@@ -147,7 +151,8 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
       <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
         <div class="relative">
           <div class="lg:sticky lg:top-32">
-            <h2 v-split class="h-section">We stay on the factory floor, so problems never reach your warehouse</h2>
+            <h2 v-split class="h-section">Why partner with Fit Tech</h2>
+            <p v-reveal class="mt-5 text-[17px]">A team focused on knit fabric, fit and finish, costing every style carefully and placing orders only where compliance is a condition, not an option.</p>
             <div v-reveal class="relative mt-9 overflow-hidden rounded-xl">
               <div class="aspect-[16/11]"><Pic v-parallax="8" name="floor-machine" alt="Close-up of a sewing machine stitching a seam" sizes="(min-width:1024px) 520px, 100vw" /></div>
               <div class="absolute bottom-4 left-4 right-4 flex items-center gap-4 rounded-lg bg-white/95 p-4 backdrop-blur sm:right-auto">
@@ -179,8 +184,8 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
     <section class="relative overflow-hidden bg-mist py-20 lg:py-28">
       <div class="wrap">
         <div class="mx-auto max-w-2xl text-center">
-          <h2 v-split class="h-section">From tech pack to your destination warehouse</h2>
-          <p v-reveal class="mt-5">Every milestone has an owner on our team and a date on your TNA calendar.</p>
+          <h2 v-split class="h-section">From concept sketch to ex-factory date</h2>
+          <p v-reveal class="mt-5">Every calendar is built backward from the ex-factory date, so each stage has an owner and a deadline.</p>
         </div>
         <ol v-reveal class="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-6 lg:gap-6">
           <span class="absolute left-[8%] right-[8%] top-8 hidden h-[2px] bg-[repeating-linear-gradient(90deg,var(--color-brand)_0_10px,transparent_10px_18px)] opacity-30 lg:block" aria-hidden="true" />
@@ -232,12 +237,12 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
       <div class="wrap">
         <div class="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div class="max-w-2xl">
-            <h2 v-split class="h-section">People, Planet, Product</h2>
+            <h2 v-split class="h-section">Three service pillars: design, operations and sustainability</h2>
           </div>
-          <NuxtLink v-reveal to="/sustainability" class="link-arrow">Sustainability &amp; compliance <AppIcon name="arrow" :size="18" /></NuxtLink>
+          <NuxtLink v-reveal to="/about" class="link-arrow">How we work <AppIcon name="arrow" :size="18" /></NuxtLink>
         </div>
         <div v-reveal class="grid gap-6 md:grid-cols-3">
-          <article v-for="p in about.pillars" :key="p.title" data-stagger class="group overflow-hidden rounded-xl border border-line bg-white transition duration-300 hover:shadow-xl">
+          <article v-for="p in servicePillars" :key="p.title" data-stagger class="group overflow-hidden rounded-xl border border-line bg-white transition duration-300 hover:shadow-xl">
             <div class="relative aspect-[16/10] overflow-hidden">
               <Pic :name="p.image" :alt="p.title" sizes="(min-width:768px) 33vw, 100vw" class="transition duration-700 group-hover:scale-105" />
               <span class="absolute left-5 top-5 rounded-md bg-white px-3 py-1 font-head text-[15px] font-bold text-brand">{{ p.no }}</span>
@@ -245,6 +250,11 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
             <div class="p-7">
               <h3 class="text-[24px]">{{ p.title }}</h3>
               <p class="mt-3 text-[15.5px]">{{ p.text }}</p>
+              <ul class="mt-5 space-y-2.5 border-t border-line pt-5">
+                <li v-for="pt in p.points" :key="pt.title" class="flex items-start gap-2.5 text-[14.5px]">
+                  <AppIcon name="check" :size="16" class="mt-[3px] shrink-0 text-leaf" /><span><span class="font-semibold text-ink">{{ pt.title }}.</span> {{ pt.text }}</span>
+                </li>
+              </ul>
             </div>
           </article>
         </div>
@@ -262,14 +272,14 @@ const spans = ['lg:col-span-5', 'lg:col-span-4', 'lg:col-span-3', 'lg:col-span-3
       <div class="wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
           <h2 v-split class="h-section">Tell us what you need to make</h2>
-          <p v-reveal class="mt-5 text-[17px]">Share a tech pack, a reference sample or just a target price. We will come back with factory options and a costing.</p>
+          <p v-reveal class="mt-5 text-[17px]">Share a tech pack, a reference sample or just a target price. We will come back with fabric options, a costing and a sampling plan.</p>
           <ol v-reveal class="mt-9 space-y-6">
-            <li v-for="(s, i) in ['Send your tech pack and target FOB', 'Receive factory options and costing', 'Approve samples and lock your TNA']" :key="s" data-stagger class="flex items-center gap-4">
+            <li v-for="(s, i) in ['Send your tech pack and target price', 'Receive fabric options and costing', 'Approve the sealed sample and ex-factory date']" :key="s" data-stagger class="flex items-center gap-4">
               <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-brand font-head text-[17px] font-bold text-white">{{ i + 1 }}</span>
               <span class="font-head text-[19px] font-semibold text-ink">{{ s }}</span>
             </li>
           </ol>
-          <div v-reveal class="mt-10 grid gap-3 sm:grid-cols-2">
+          <div v-reveal class="mt-10 grid max-w-md gap-3">
             <a :href="`mailto:${company.email}`" class="card flex items-center gap-3 p-4 transition hover:border-brand">
               <AppIcon name="mail" class="text-brand" /><span class="truncate text-[15px] font-medium text-ink">{{ company.email }}</span>
             </a>

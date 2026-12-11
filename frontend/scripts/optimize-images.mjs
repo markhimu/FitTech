@@ -1,4 +1,4 @@
-// Turns the downloaded Unsplash photos (raw/*.jpg) and the company logo into web-ready files.
+// Turns the photos in raw/ (Unsplash stock + raw/client from the company files) and the logo into web-ready files.
 //   npm run images
 // Each photo is written twice: <name>.webp (max 1800px) and <name>-sm.webp (max 760px).
 // A manifest with real dimensions goes to app/data/images.json so <Pic> can reserve space.
@@ -15,31 +15,15 @@ const photos = {
   'floor-line': 'assembly-line',
   'floor-sewing': 'sewing-person',
   'floor-machine': 'sewing-closeup',
-  'floor-embroidery': 'sewing-man',
   'mill-looms': 'looms',
-  'mill-loom-threads': 'loom-threads',
-  'mill-machinery': 'factory-machinery',
   'mill-spinning': 'machines-row',
   'fabric-shelves': 'fabric-shelves',
   'fabric-rolls': 'fabric-white',
-  'fabric-swatches': 'swatches-hands',
   'fabric-studio': 'swatches-table',
   'yarn-cones': 'thread-lot',
   'yarn-spools': 'yarn-rolls',
   'thread-wall': 'thread-spools',
-  'cat-knit': 'tshirts-folded',
-  'cat-knit-alt': 'tshirts-cotton',
-  'cat-woven': 'shirt-white',
-  'cat-woven-alt': 'shirt-blue',
-  'cat-denim': 'denim-twill',
-  'cat-sweater': 'sweater-rust',
-  'cat-sweater-alt': 'knit-texture',
-  'cat-active': 'active-two',
-  'cat-kids': 'kids-rack',
-  'cat-kids-alt': 'kids-window',
   'dev-team': 'designers',
-  'dev-sketches': 'sketches-board',
-  'rack': 'rack-white',
   'port-ship': 'cargo-pier',
   'port-containers': 'containers',
   'port-crane': 'ship-dock',
@@ -47,12 +31,46 @@ const photos = {
   'cotton-close': 'cotton-field',
   'cotton-boll': 'cotton-boll',
   'solar-roofs': 'solar-aerial',
-  'factory-roof': 'sawtooth-roof',
+}
+
+// Client photos (raw/client/*): taken from the company profile and collection decks in ../new.
+// The file name is the site name. A few need a trim (fractions of width/height to keep).
+const clientCrops = {
+  'cat-women': { top: 0, left: 0, width: 1, height: 0.93 }, // corner mark
+  'g-ruffle-tee': { top: 0.12, left: 0, width: 1, height: 0.88 }, // sticker
+}
+const padToLandscape = new Set([
+  'cat-tops-alt', 'cat-sweats', 'cat-sweats-alt', 'cat-bottoms', 'cat-bottoms-alt', 'cat-kids', 'cat-kids-alt',
+  'col-shores', 'col-palm', 'col-shorts', 'col-newborn',
+])
+const sources = Object.fromEntries(Object.entries(photos).map(([name, raw]) => [name, path.join('raw', `${raw}.jpg`)]))
+for (const f of fs.readdirSync('raw/client')) {
+  if (/\.(jpe?g|png)$/i.test(f)) sources[f.replace(/\.[^.]+$/, '')] = path.join('raw/client', f)
 }
 
 const manifest = {}
-for (const [name, raw] of Object.entries(photos)) {
-  const base = sharp(path.join('raw', `${raw}.jpg`)).rotate()
+for (const [name, file] of Object.entries(sources)) {
+  let input = file
+  const crop = clientCrops[name]
+  if (crop) {
+    const { width: w, height: h } = await sharp(file).metadata()
+    input = await sharp(file).extract({
+      left: Math.round(w * crop.left), top: Math.round(h * crop.top),
+      width: Math.round(w * crop.width), height: Math.round(h * crop.height),
+    }).toBuffer()
+  }
+  // Product cut-outs on white go into landscape photo boxes (object-cover). Pad them with white
+  // to 5:4 plus a margin, so tall garments such as shorts are not cut off top and bottom.
+  if (padToLandscape.has(name)) {
+    const flat = await sharp(input).flatten({ background: '#ffffff' }).toBuffer()
+    const { width: w, height: h } = await sharp(flat).metadata()
+    const H = Math.round(h * 1.14)
+    const W = Math.max(Math.round(w * 1.14), Math.round(H * 1.25))
+    const x = Math.round((W - w) / 2), y = Math.round((H - h) / 2)
+    input = await sharp(flat).extend({ left: x, right: W - w - x, top: y, bottom: H - h - y, background: '#ffffff' }).toBuffer()
+  }
+  // cut-outs with transparency sit on white, like the rest of the product shots
+  const base = sharp(input).rotate().flatten({ background: '#ffffff' })
   const big = await base.clone().resize({ width: 1800, withoutEnlargement: true }).webp({ quality: 76, effort: 5 }).toFile(path.join(OUT, `${name}.webp`))
   await base.clone().resize({ width: 760, withoutEnlargement: true }).webp({ quality: 72, effort: 5 }).toFile(path.join(OUT, `${name}-sm.webp`))
   manifest[name] = { w: big.width, h: big.height }
